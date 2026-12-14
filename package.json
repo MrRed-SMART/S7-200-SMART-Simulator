@@ -1,6 +1,6 @@
 {
   "name": "smart200-simulator",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "productName": "S7-200 SMART 仿真器",
   "description": "本机 S7-200 SMART 仿真 CPU、程序监控与 MicroWIN 直连",
   "author": "S7-200 SMART Simulator contributors",
@@ -9,7 +9,7 @@
   "main": "electron/main.js",
   "scripts": {
     "start": "electron .",
-    "test": "node tools/smart-regression.js && node tools/adapter-regression.js && node tools/plc-selftest.js && node tools/modbus-test.js && node tools/link-selftest.js",
+    "test": "node tools/smart-regression.js && node tools/adapter-regression.js && node tools/plc-selftest.js && node tools/modbus-test.js && node tools/link-selftest.js && node tools/mc-head-test.js",
     "test:duration": "node tools/time-test.js",
     "test:ui": "electron tools/workbench-test.js",
     "test:connection": "electron tools/connection-test.js",

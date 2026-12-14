@@ -121,9 +121,15 @@
     const begin = (kind, num) => { cur = { kind, num, ins: [], calls: [] }; blocks.push(cur); };
     const emit = (op, args = [], at) => cur.ins.push({ op, args, at });
 
-    for (let i = 0; i < PROLOGUE.length; i++) if (code[i] !== PROLOGUE[i]) fail('程序块开头不是 fe 9c 01 4a 82 98 13', i);
-    p = PROLOGUE.length;
+    // 块头 = fe 9c + 5 字节。后 5 字节随 MicroWIN 版本 / 工程不同（已见 …98 13、…98 76），只认 fe 9c，其余原样记下
+    const head = [...code.subarray(0, PROLOGUE.length)].map((x) => x.toString(16).padStart(2, '0')).join(' ');
     begin('OB', 1);
+    // 认不出的格式不拒收：整块记为「未解析」，下载照常完成，由工作台提示
+    if (code.length < PROLOGUE.length || code[0] !== PROLOGUE[0] || code[1] !== PROLOGUE[1]) {
+      skipped.push({ kind: 'OB', num: 1, at: 0, end: code.length, msg: '程序块开头不是 fe 9c，格式未识别，整个程序未解析', bytes: head });
+      blocks.skipped = skipped; blocks.head = head; return blocks;
+    }
+    p = PROLOGUE.length;
     while (p < code.length) {
       const at = p;
       try {
@@ -207,7 +213,14 @@
       } catch (e) {
         // 不认识的指令：有程序段长度时，跳到本程序段末尾继续（这一段按空操作），保证任何程序都能下载、运行
         // 任何错误（不认识的编码、长度认错导致的越界等）都按程序段跳过，保证下载永远不失败
-        if (!bounds || !cur) throw e instanceof McError ? e : new McError(String(e && e.message));
+        // 没有程序段长度表、或者已在块外：无法定位下一段，就停在这里，前面已解析的照常运行，后面记为未解析
+        const msg = String(e && e.message);
+        const giveUp = () => {
+          skipped.push({ kind: cur ? cur.kind : 'OB', num: cur ? cur.num : 1, at, end: code.length, msg: msg + '（此处之后的代码未解析）', bytes: [...code.subarray(at, Math.min(code.length, at + 24))].map((x) => x.toString(16).padStart(2, '0')).join(' ') });
+          if (cur) { emit('NOP', ['0'], at); cur.ins[cur.ins.length - 1].unknown = msg; }
+          p = code.length;
+        };
+        if (!bounds || !cur) { giveUp(); continue; }
         // 加密的库子程序（Modbus 库等，2026-12-01 实测：子程序头后面直接是加密数据，第一条就认不出）：
         // 按程序段长度表一段段跳，直到「1 字节的结束标记段」（e9 / e5），整个子程序按空操作（库指令由仿真器本地实现）
         // 加密段里连结束标记也是加密的；但下一个子程序 / 中断的头（d6 / cd + 编号）是明文，而且总是「1 字节段」之后的 3 字节段
@@ -223,13 +236,14 @@
           cur = null; p = next; continue;
         }
         const end = bounds.find((x) => x > at);
-        if (end === undefined || end > code.length) throw e;
+        if (end === undefined || end > code.length) { giveUp(); continue; }
         skipped.push({ kind: cur.kind, num: cur.num, at, end, msg: e.message, bytes: [...code.subarray(at, Math.min(end, at + 24))].map((x) => x.toString(16).padStart(2, '0')).join(' ') });
         emit('NOP', ['0'], at); cur.ins[cur.ins.length - 1].unknown = e.message;
         p = end;
       }
     }
     blocks.skipped = skipped;
+    blocks.head = head;
     return blocks;
   }
 
@@ -291,7 +305,7 @@
       }
       out.push(`END_${head}`);
     }
-    return { awl: out.join('\n'), blocks, names: nameMap, segs, skipped: blocks.skipped || [] };
+    return { awl: out.join('\n'), blocks, names: nameMap, segs, skipped: blocks.skipped || [], head: blocks.head };
   }
 
   /** 附加段里的 POU 表（MAIN 之后）：每个子程序先倒序列出参数「长度 + 名字 + 5 字节类型」，再是「长度 + 子程序名 + 属性」；

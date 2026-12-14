@@ -231,7 +231,8 @@
       const test=new S.CPU(this.hw);
       const check=test.load(S.parseAWL(awl,'MicroWIN 下载.awl'),{lenient:true});
       if(check.errors.length) throw new Error(check.errors.slice(0,3).join('，'));
-      if (!test.main?.code.some(i=>!i.invalid)) throw new Error('下载程序无可执行主程序，已保留当前程序。');
+      // 空主程序（MicroWIN 新建工程就是这样）照常接收，只提示
+      const emptyMain = !test.main?.code.some(i=>!i.invalid);
       this.dbText='';
       this.statusBlk=null;
       if (this.sampleOn) {
@@ -249,6 +250,7 @@
       const extra = (unknownSegs ? `，${unknownSegs} 段机器码不认识` : '') + (unsupported ? `，${unsupported} 条指令仿真器暂不支持` : '');
       this.cpu.log(`MicroWIN 下载程序：${pous} 个 POU${extra}${extra ? '（这些按空操作执行，详情见程序块页）' : ''}`, extra ? 'warn' : 'ok');
       for (const w of r.warnings.slice(0, 20)) this.cpu.log(w, 'warn');
+      if (emptyMain) this.cpu.log('下载的主程序没有可执行指令（空程序或全部未识别），CPU 运行时不会有动作', 'warn');
       this.redraw();
       return { msg: `程序 ${pous} 个 POU${extra}` };
     }

@@ -1,6 +1,6 @@
 # S7-200 SMART 仿真器
 
-[**下载 Windows x64 免安装版**](https://github.com/MrRed-SMART/S7-200-SMART-Simulator/releases/download/v0.4.0/S7-200-SMART-0.4.0-win-x64.zip) · [连接图解](docs/MicroWIN连接指南.pdf) · [全部版本](https://github.com/MrRed-SMART/S7-200-SMART-Simulator/releases) · [MIT 许可](LICENSE)
+[**下载 Windows x64 免安装版**](https://github.com/MrRed-SMART/S7-200-SMART-Simulator/releases/download/v0.4.1/S7-200-SMART-0.4.1-win-x64.zip) · [连接图解](docs/MicroWIN连接指南.pdf) · [全部版本](https://github.com/MrRed-SMART/S7-200-SMART-Simulator/releases) · [MIT 许可](LICENSE)
 
 在一台 Windows 电脑上调试 PLC 程序。STEP 7-Micro/WIN SMART 负责写程序、下载和在线监控，仿真器提供执行程序的虚拟 CPU。无需实体 PLC 就能切换输入、查看输出、监视程序段和测试定时器。
 
@@ -12,8 +12,8 @@
 
 | 想做什么 | 打开方式 |
 | --- | --- |
-| 连接 MicroWIN 下载、监视程序 | 在 [Releases](https://github.com/MrRed-SMART/S7-200-SMART-Simulator/releases/latest) 下载 `S7-200-SMART-0.4.0-win-x64.zip`，完整解压后运行 EXE。 |
-| 先试试离线仿真 | 下载 [单文件网页](https://github.com/MrRed-SMART/S7-200-SMART-Simulator/releases/download/v0.4.0/S7-200-SMART-0.4.0-offline.html)，用 Edge 或 Chrome 打开。也可直接打开源码中的 `index.html`。 |
+| 连接 MicroWIN 下载、监视程序 | 在 [Releases](https://github.com/MrRed-SMART/S7-200-SMART-Simulator/releases/latest) 下载 `S7-200-SMART-0.4.1-win-x64.zip`，完整解压后运行 EXE。 |
+| 先试试离线仿真 | 下载 [单文件网页](https://github.com/MrRed-SMART/S7-200-SMART-Simulator/releases/download/v0.4.1/S7-200-SMART-0.4.1-offline.html)，用 Edge 或 Chrome 打开。也可直接打开源码中的 `index.html`。 |
 | 参与开发 | 克隆仓库，参阅[开发和验证](#开发和验证)。 |
 
 桌面版右上角的「连接教程」提供网卡选择、地址复制和实时状态。启动后 CPU 处于 STOP，直连默认关闭，工作台已载入通用 ST30 示例。
@@ -40,6 +40,8 @@
 
 - 直连默认关闭。开启后只绑定选中的本机 IPv4 和 TCP 102，应用只接收本机地址的会话。仿真器不主动搜索设备，系统块的 IP 信息不会用于更改电脑网卡。请在独立的本机仿真环境使用。
 - 若端口由 S7DOS Help Service 使用，先保存工作，退出其他编程软件和在线会话。再次开启时，界面会说明是否需要以管理员身份启动。只有检测到相应服务、无其他连接且用户明确确认「协调端口」后，才会尝试临时重启服务。此操作会短暂中断本机西门子通信。普通离线仿真和回环测试均无需此步骤。
+- 已用 STEP 7-Micro/WIN SMART **V2.8.2.1** 测试连接、下载和监视。V3.x 及更早的 V2.x 尚未实测，欢迎反馈。
+- **下载成功后请检查「诊断缓冲区」和「程序块」。** 从 v0.4.1 起，仿真器能接收不同块头和空主程序。无法识别的指令或程序段可能被跳过，整块无法识别时可能没有可执行指令。程序块长度校验失败时会拒收并保留原程序。
 - 直连为兼容实现，教程以 Micro/WIN SMART V2.8 的菜单为例。内置测试通过本机回环模拟客户端，未覆盖真实编程软件各版本、驱动和网卡组合。没有自动发现、远程 PLC 管理或完整项目文件编辑功能。
 
 ## 工作台各区域

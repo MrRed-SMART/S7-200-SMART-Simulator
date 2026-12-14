@@ -54,6 +54,7 @@ function createLink(wc,{port=102,confirm=async()=>false}={}) {
     async loadBlock(type,num,bytes) {
       if (type!==8) return call('loadBlock',type,num,Uint8Array.from(bytes));
       const result = MC.decodeBlock(new Uint8Array(bytes), data=>new Uint8Array(zlib.inflateSync(data,{maxOutputLength:2*1024*1024})));
+      if (result.head && result.head!=='fe 9c 01 4a 82 98 13') log('程序块头 '+result.head+'（与已知样本不同，已按标准格式解析）','info');
       return call('loadProgram',result.awl,result.blocks.length,result.skipped.length);
     },
     log:msg=>log(msg,/失败|异常|拒绝/.test(msg)?'err':'info')
