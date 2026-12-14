@@ -1,0 +1,244 @@
+/* PLC 工作台。顶部与 CPU 操作条不随表格滚动。 */
+header { gap: 12px; white-space: nowrap; }
+header .brand, header .brand > div { min-width: 0; }
+header .brand > div { overflow: hidden; }
+header .brand b, header .brand small { display: block; text-overflow: ellipsis; overflow: hidden; }
+header .tools,header button { flex-shrink: 0; }
+header :is(button,select) { min-height: 30px; }
+#toggleNav { display: none; }
+.plc-mode #toggleNav { display: inline-block; font-size: 16px; padding: 2px 8px; }
+.plc-mode .brand b { font: 600 15px "Segoe UI","Microsoft YaHei",sans-serif; letter-spacing: 0; }
+.plc-mode header { padding: 0 12px; background: #0f1926; }
+.plc-mode #btnRun[aria-pressed=true] { border-color: #dfad45; color: #ffca6a; }
+body.plc-mode main { grid-template-columns: 188px minmax(0,1fr); }
+body.plc-mode.nav-fold main { grid-template-columns: minmax(0,1fr); }
+.plc-mode.nav-fold #nav { display: none; }
+.plc-mode #nav { background: #142031; }
+.plc-mode #nav .nav-h, .plc-mode .page-h { background: #1c2b3d; display:flex; align-items: center; gap: 6px; padding: 0 14px; height: 33px; flex-shrink: 0; font-size: 13px; }
+.plc-mode .page-h #pageTitle { flex-shrink:0; }
+.plc-mode .page-h #pageHint { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color: #a7bbd0; font-weight: normal; font-size:12px; }
+.plc-mode #nav .nav-gt { color: #96acc5; font-weight: normal; padding: 10px 14px 6px; letter-spacing: 0; }
+.plc-mode #nav button { padding: 0 8px 0 12px; border: 0; border-left: 3px solid transparent; background:none; width:100%; text-align:left; height:34px; border-radius:0; white-space:nowrap; }
+.plc-mode #nav button span { display:inline-block; width:36px; font: 12px Consolas, monospace; color: #81a0be; }
+.plc-mode #nav button:hover { background:#21374f; }
+.plc-mode #nav button.act { border-color:#50a9fd; background:#25425e; color: #fff; }
+.plc-mode #nav button.act span { color:#8eceff; }
+#navCpu { white-space:pre-line; color:#98aec4; line-height:1.8; margin:14px 12px; font-size:12px; }
+.plc-mode #page { overflow:hidden; }
+.plc-mode .plc { display:flex; height:100%; flex-direction:column; min-width:0; padding:0; }
+.plc-mode .plc-in { min-height:0; flex:1; padding:12px; overflow:auto; }
+.plc-mode .plc-op { display:flex; flex-wrap:nowrap; padding:7px 12px; background:#142132; gap:12px; box-shadow:none; white-space:nowrap; z-index:8; }
+.plc-mode .plc-op .leds { gap:4px; }
+.plc-mode .plc-op .lamp { width:auto; height:auto; min-width:0; padding:5px 6px; border-radius:3px; font-size:11px; color:#8497ac; letter-spacing:0; }
+.plc-mode .plc-op .lamp.on { box-shadow:none; color:#101820; }
+.plc-mode .plc-op .lamp.run.on { background:#58db99; border-color:#58db99; }
+.plc-mode .plc-op .lamp.stop.on, .plc-mode .plc-op .lamp.frc.on { background:#ffc461; border-color:#ffc461; }
+.plc-mode .plc-op .lamp.err.on { color:white; }
+.plc-mode .plc-op :is(button,summary,select), .plc-mode .plc .btn { min-height:30px; padding:5px 11px; border-radius:3px; font: 500 12.5px "Segoe UI","Microsoft YaHei",sans-serif; }
+.plc-mode .plc-op button.run { background:#187047; border-color:#2b945e; color:white; }
+.plc-mode .plc-op button.stop { background:#79551d; border-color:#ab7a2a; color:white; }
+.plc-mode .plc-op button:enabled:hover { filter:brightness(1.25); border-color:#7bbaee; }
+.plc-mode .plc-op button:disabled { opacity:.5; cursor:default; }
+.plc-mode .plc-op .info { margin:0; min-width:0; text-align:left; flex:1; overflow:hidden; text-overflow:ellipsis; }
+.plc-mode .plc-op summary { cursor:pointer; list-style:none; border:1px solid #354761; background:#1d2b40; }
+.plc-mode .plc-op summary::after { content:'▾'; color:#aac0d7; margin-left:8px; }
+.plc-mode .plc-op details[open] summary { border-color:var(--accent); }
+.plc-mode .plc-op details { position:relative; }
+.plc-mode .op-menu { position:absolute; top:calc(100% + 5px); right:0; min-width:202px; padding:8px; background:#172538; border:1px solid #3b5069; box-shadow:0 8px 18px #0005; display:grid; gap:6px; max-height:calc(100dvh - 146px); overflow:auto; }
+.plc-mode .op-menu label { display:flex; align-items:center; justify-content:space-between; padding:2px 5px 8px; }
+.plc-mode .op-menu button { text-align:left; }
+.plc-mode .op-menu [data-a=clearprog] { color:#ff968c; }
+.plc-mode .op-menu .sep, .plc-mode .op-menu .dot, .plc-mode .op-menu .dot + span { display:none; }
+.plc-mode #linkState { color:#adc0d4; }
+.plc-mode #linkState.connected { color:#63e5a7; }
+.plc-mode #linkState.waiting { color:#ffc666; }
+.plc-mode #status { white-space:nowrap; gap:12px; font-variant-numeric:tabular-nums; color:#a6bdd6; }
+.plc-mode #status .right { color:#b1c5d9; flex-shrink:0; }
+.plc-mode #status .badge { border-radius:3px; animation:none; }
+#clockState { color: #b9ccdf; }
+#plcToast { position:fixed; right:16px; bottom:42px; padding:12px 16px; max-width:min(460px,90vw); white-space:pre-line; overflow-wrap:anywhere; color:#fff; background:#273c53; border-left:3px solid #ffb84a; z-index:1000; box-shadow:0 6px 20px #0005; }
+.plc-mode #plcBody[data-view=status] { padding:0; }
+.plc-mode .plc :is(.card,table.g,.rackwrap) { border-radius:3px; }
+.plc-mode #plcBody :is(.devgrid,.card) { min-width:0; }
+.plc-mode .plc .devgrid { grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); gap:10px; margin-top:10px; }
+.plc-mode .plc .ach { grid-template-columns: 88px minmax(74px,1fr) 92px; }
+.plc-mode .ach small { overflow-wrap:anywhere; }
+.plc-mode .plc .rackwrap svg { display:block; margin:auto; }
+.plc-mode .plc .rackwrap { background:#101b29; }
+.plc-mode :is(button,summary):focus-visible { outline:2px solid #74bfff; outline-offset:-2px; }
+.plc-mode #simT { overflow:visible; }
+.plc-mode #simT th { position:sticky; top:-12px; z-index:1; }
+.plc-mode #simT td { white-space:nowrap; }
+.plc-mode #simT :is(.wbit,.wfrc) { width:16px; height:16px; cursor:pointer; }
+.plc-mode #simT td:nth-child(2) { white-space:normal; min-width:100px; }
+.plc-mode #simT .wfmt { max-width:115px; }
+.plc-mode #simT td.val { font-variant-numeric:tabular-nums; }
+.plc-mode .monitor { --tool-h:44px; --key-h:30px; --row:30px; }
+.monitor-tools, .column-key, .watch-title { display:flex; align-items:center; padding:0 12px; gap:8px; position:sticky; background:#162337; z-index:3; border-bottom:1px solid var(--line2); }
+.monitor-tools { top:0; height:var(--tool-h); z-index:5; }
+.monitor-tools :is(select,input) { font:12px "Microsoft YaHei",sans-serif; padding:4px 8px; height:29px; min-width:0; }
+.monitor-tools select { width:16%; max-width:200px; }
+.monitor-tools input { flex:1; max-width:320px; }
+.monitor-tools .btn { white-space:nowrap; }
+#monCount { margin-right:auto; font-size:12px; color:#a8bbd2; white-space:nowrap; }
+#monWatch[aria-expanded=true] { color:#97cfff; border-color:#4b85b8; }
+.monitor-grid { display:grid; grid-template-columns:minmax(0,1fr) clamp(218px,23%,340px); }
+.monitor-grid.no-watch { grid-template-columns:minmax(0,1fr); }
+.no-watch #quickWatch { display:none; }
+.column-key, .watch-title { top:var(--tool-h); height:var(--key-h); color:#b4c7da; background:#1a293b; font-size:12px; }
+.column-key { display:grid; grid-template-columns:48px 76px 1fr 78px; padding:0; gap:0; }
+.column-key span:nth-child(2),.column-key span:nth-child(3) { padding-left:8px; }
+.column-key span:first-child,.column-key span:last-child { text-align:center; }
+.network summary { background:#223349; color:#c1d6ec; padding:7px 12px; cursor:pointer; border-bottom:1px solid #30445b; font-size:12px; }
+.network summary b { color:#e3edfa; padding:0 16px 0 4px; }
+.network summary:hover { background:#29405a; }
+.network .stl { width:100%; table-layout:fixed; border-spacing:0; background:#141e2e; }
+.network td { border-bottom:1px solid #213046; padding:3px 8px; height:var(--row); font:13px Consolas,monospace; }
+.network .line-no { text-align:center; color:#839ab3; border-right:1px solid var(--line); font-size:12px; }
+.network .result { text-align:center; border-left:1px solid var(--line); color:#96a9bf; }
+.network tr:hover td { background:#1a2e44; }
+.network tr[data-rlo="1"] .line-no { box-shadow: inset 3px 0 #52d697; }
+.network tr[data-rlo="1"] .result { background:#14362e; color:#64e7a6; font-weight:bold; }
+.network tr[data-rlo="—"] .result { color:#63809c; }
+.network .args { display:flex; flex-wrap:wrap; gap:4px 18px; align-items:center; }
+.network .operand { display:flex; align-items:center; padding:1px 4px; background:none; border:1px solid transparent; font:13px Consolas,monospace; max-width:100%; min-height:22px; }
+.network button.operand:hover { border-color:#4983b6; background:#254162; }
+.network .operand b { min-width:58px; text-align:left; }
+.network .sym { font:12px "Microsoft YaHei",sans-serif; color:#adc0d6; text-align:left; overflow-wrap:anywhere; margin-right:8px; }
+.network .constant { color:#e4bd84; padding:0 4px; }
+.monitor em { font:13px Consolas,monospace; color:#b6cae1; background:#223249; border-radius:2px; min-width:25px; text-align:center; padding:2px 5px; }
+.monitor em.t { background:#164738; color:#75f0ae; }
+#quickWatch { position:sticky; top:var(--tool-h); align-self:start; max-height:calc(100dvh - 206px); background:#141f30; border-left:1px solid #35475d; display:flex; flex-direction:column; }
+.monitor-grid.no-watch #quickWatch { display:none; }
+#pinList { overflow:auto; min-height:0; }
+#quickWatch .watch-title { justify-content:space-between; position:static; flex-shrink:0; color:#e2ebf6; font-weight:600; }
+#quickWatch .btn { padding:0 6px; min-height:22px; font-size:11.5px; }
+.pin-row { display:grid; grid-template-columns:1fr auto 20px; align-items:center; gap:3px 6px; padding:8px 8px 8px 14px; border-bottom:1px solid #26364a; }
+.pin-row b { font:600 13px Consolas,monospace; }
+.pin-row small { grid-column:1/-1; color:#a8bcd2; font-size:12px; overflow-wrap:anywhere; }
+.pin-row button { padding:0; border:none; line-height:20px; background:none; color:#91a6bd; }
+.pin-row button:hover { color:white; background:#334964; }
+#quickWatch p,#monEmpty { margin:12px 14px; }
+@media(max-width:1250px) {
+  header { gap:6px; padding:0 8px; }
+  .plc-mode .plc-op { gap:7px; padding:7px 8px; }
+  .plc-mode .plc-op :is(button,summary) { padding:5px 8px; }
+  .plc-mode .plc-op .lamp { padding:5px 4px; }
+  body.plc-mode main { grid-template-columns:158px minmax(0,1fr); }
+}
+@media(max-width:1040px) {
+  .plc-mode .plc-op .lamp:not(.on) { display:none; }
+  .plc-mode .plc-op .info { font-size:11px; }
+  .plc-mode .plc .devgrid { grid-template-columns:minmax(0,1fr); }
+  header { overflow-x:auto; }
+}
+@media(max-width:820px) {
+  body.plc-mode main { grid-template-columns:minmax(0,1fr); }
+  .plc-mode #nav { display:none; }
+  .plc-mode.nav-fold #nav { display:block; position:absolute; left:0; top:50px; bottom:28px; width:182px; z-index:15; box-shadow:6px 0 16px #0006; }
+  #monCount,.plc-mode #status #alarmText { display:none; }
+  .plc-mode .monitor-tools { padding:0 6px; gap:4px; }
+  .plc-mode .monitor-grid:not(.no-watch) #quickWatch { position:fixed; top:162px; right:10px; width:230px; z-index:4; box-shadow:0 10px 24px #0006; }
+  .monitor-grid { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:600px) {
+  header .brand>div { display:none; }
+  .plc-mode .plc-op { flex-wrap:wrap; }
+  .plc-mode .plc-op .info { display:none; }
+  .plc-mode .plc-op details { position:static; }
+  .plc-mode .op-menu { right:8px; }
+  .plc-mode #monFold { display:none; }
+  .plc-mode .monitor-tools select { width:22%; }
+}
+
+
+.plc-mode .input-panel { border:1px solid var(--line2); background:#151f30; }
+.plc-mode .input-panel summary { padding:7px 10px; color:#c0d7ee; font-size:12px; cursor:pointer; }
+#inputGrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:5px; padding:3px 9px 10px; }
+#inputGrid .input-toggle { padding:0 8px; height:34px; display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:8px; text-align:left; font-size:12px; }
+.input-toggle b,.input-toggle i { font:600 13px Consolas,monospace; }
+.input-toggle span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#a9bed3; }
+.input-toggle[aria-pressed=true] { background:#113931; border-color:#268064; color:#81efb7; }
+.input-toggle[aria-pressed=true] span { color:#c5e9d8; }
+.input-toggle.forced { border-color:#e0a139; }
+.input-toggle.forced i { color:#ffd077; }
+.input-toggle:disabled { opacity:.55; cursor:default; }
+.plc-mode .plc .card .kv { grid-template-columns:88px minmax(0,1fr); }
+@media (max-width:1050px) {
+  .plc-mode #simT :is(td,th) { padding:5px; }
+  .plc-mode #simT .wval { width:76px !important; }
+}
+
+.mon-mode { display:inline-flex; }
+.mon-mode button { font:600 12px Consolas,monospace; padding:0 10px; height:29px; color:#a4bad2; }
+.mon-mode button:first-child { border-radius:3px 0 0 3px; }
+.mon-mode button:last-child { border-radius:0 3px 3px 0; }
+.mon-mode button[aria-pressed=true] { background:#285481; border-color:#4a92d0; color:#fff; }
+.column-key.lad { display:flex; padding:0 12px; }
+.column-key .lad-key { flex:1; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
+.column-key .lad-key b { color:#61e5a5; }
+.large-block .column-key { height:58px; align-content:end; grid-template-rows:28px; }
+.large-block .column-key.lad { padding-top:28px; }
+.large-block .mon-pages { position:absolute; top:0; left:0; right:0; display:flex; align-items:center; justify-content:center; height:30px; gap:12px; font-variant-numeric:tabular-nums; background:#111a28; }
+.mon-pages button { padding:1px 10px; font-size:12px; }
+.mon-pages button:disabled { opacity:.5; }
+.lad-fallback { margin-left:12px; font-size:11px; color:#edca88; }
+#networks { min-width:0; }
+.lad-scroll { max-width:100%; overflow-x:auto; background-color:#121e2d; background-image:radial-gradient(#2c3b4c .7px,transparent .7px); background-size:14px 14px; }
+.lad-rung { display:block; margin:4px 0; font:13px Consolas,monospace; }
+.lad-rung text { fill:#cfe2fa; text-anchor:middle; }
+.lad-rung .name { font:11px "Microsoft YaHei",sans-serif; fill:#adbed0; }
+.lad-rung path,.lad-rung .mark rect { stroke:#748ca5; stroke-width:1.65; stroke-linecap:square; fill:none; }
+.lad-rung .mark rect { fill:#182a40; }
+.lad-rung .rail { stroke-width:3; stroke:#99b1c7; }
+.lad-rung .hit { fill:transparent; stroke:transparent; }
+.lad-rung [data-lad-pin] { cursor:pointer; }
+.lad-rung [data-lad-pin]:is(:hover,:focus-visible) .hit { fill:#69aefe18; stroke:#579cdd; }
+.lad-rung [data-flow*="i"] > .in,.lad-rung [data-flow*="o"] > .out,
+.lad-rung [data-flow*="o"] .mark :is(path,rect) { stroke:#54eb9e; stroke-width:2.25; }
+.lad-rung [data-flow*="o"] .label,.lad-rung [data-flow*="o"] .mark text { fill:#6efcb1; }
+.lad-rung [data-flow*="o"] .mark rect { fill:#154635; }
+.lad-rung [data-flow="-"] path:not(.rail) { stroke:#51677f; }
+.lad-rung [data-flow*="c"]:not([data-flow*="o"]) .mark path { stroke:#a9c9e5; }
+@media(max-width:960px) {
+  .plc-mode .monitor-tools .mon-mode button { padding:0 7px; }
+  .plc-mode .monitor-tools { gap:5px; padding:0 7px; }
+  .plc-mode .monitor-tools .btn { padding:4px 7px; }
+  #monCount { display:none; }
+  #monFind { flex:1; min-width:60px; }
+  .plc-mode #monNet { width:19%; }
+}
+@media(max-width:580px) {
+  .plc-mode #monBlock { width:18%; }
+  .plc-mode #monNet { width:18%; }
+  .plc-mode #monFind { min-width:44px; }
+}
+
+
+
+#quickWatch .watch-title .btn:first-child { margin-left:auto; }
+#quickWatch .watch-title { gap:6px; }
+#quickWatch #hideWatch { padding:0 5px; font-size:16px; line-height:1; }
+#quickWatch { overflow:auto; }
+#sampleInputs { border-bottom:1px solid #33455b; background:#142539; padding:0 10px; flex-shrink:0; }
+#sampleInputs summary { cursor:pointer; padding:8px 0; font-size:12px; color:#c9ddee; }
+#samplePending { float:right; color:#f8c573; }
+.sample-line { display:flex; align-items:center; gap:5px; margin-bottom:6px; }
+.sample-line:last-child { margin-bottom:10px; }
+.sample-line span { width:44px; font-size:12px; color:#b5c6dc; }
+.sample-line button { flex:1; white-space:nowrap; padding:4px; min-height:27px; font-size:12px; }
+.sample-line [aria-pressed=true] { color:#b6e4ff; background:#1b4366; border-color:#538fbd; }
+#quickWatch #pinList { min-height:60px; }
+#quickWatch p { flex-shrink:0; }
+@media(max-width:820px) {
+  .plc-mode .monitor-grid:not(.no-watch) #quickWatch {
+    top:var(--dock-y,173px); max-height:calc(100dvh - var(--dock-y,173px) - 32px); border:1px solid #465f7d;
+  }
+}
+@media(max-height:570px) {
+  #quickWatch #pinList { flex-shrink:0; }
+}
+
+.pending-io { color:#fdd18e; font:11px "Microsoft YaHei",sans-serif; }
+#simT :disabled { opacity:.45; cursor:not-allowed; }
+@media(max-width:600px) { .plc-mode #status .right {display:none;} }

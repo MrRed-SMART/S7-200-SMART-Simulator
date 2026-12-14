@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'">
+<title>S7-200 SMART 仿真器 · 独立版</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="src/plc/workbench.css">
+<link rel="stylesheet" href="src/plc/connection.css">
+</head>
+<body class="plc-mode">
+<header>
+  <div class="brand"><button id="toggleNav" title="展开或收起项目树" aria-label="项目树">☰</button><div><b>S7-200 SMART 仿真器</b></div></div>
+  <div class="tools">
+    <button id="openProgram">程序块</button>
+    <button id="btnGuide" title="了解 MicroWIN 直连的用途，查看网卡、目标地址和连接状态">连接教程</button>
+    <button id="btnRun" title="冻结或继续仿真时钟">暂停仿真</button>
+    <label>倍速 <select id="speed"><option value="1">1×</option><option value="5">5×</option><option value="10">10×</option><option value="30">30×</option><option value="60">60×</option></select></label>
+  </div>
+</header>
+<main>
+  <nav id="nav"></nav>
+  <section class="pagewrap">
+    <div class="page-h"><span id="pageTitle"></span><span id="pageHint">· 离线网页</span></div>
+    <div id="page" class="scroll"></div>
+  </section>
+</main>
+<footer id="status">
+  <span>仿真时间 <b id="simTime"></b></span><span id="alarmBadge" class="badge"></span>
+  <span id="alarmText"></span><span id="clockState"></span><span class="right"></span>
+</footer>
+<script src="src/plc/smart-hw.js"></script>
+<script src="src/plc/smart-stl.js"></script>
+<script src="src/plc/smart-cpu.js"></script>
+<script src="src/plc/smart-status.js"></script>
+<script src="src/plc/smart-sdb.js"></script>
+<script src="src/plc/plc-s7-adapter.js"></script>
+<script src="src/plc/smart-modbus.js"></script>
+<script src="src/plc/plc-sample.js"></script>
+<script src="src/plc/plc-rack.js"></script>
+<script src="src/plc/smart-clock.js"></script>
+<script src="src/plc/plc-ladder.js"></script>
+<script src="src/plc/plc-monitor.js"></script>
+<script src="src/plc/plc-ui.js"></script>
+<script src="src/plc/plc-guide.js"></script>
+<script src="start.js"></script>
+</body>
+</html>

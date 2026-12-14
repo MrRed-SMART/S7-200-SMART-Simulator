@@ -1,0 +1,93 @@
+/* 工作台和连接对话框 */
+#btnGuide { color:#b6dcff; background:#173453; border-color:#3a719d; }
+#btnGuide:hover { background:#24486a; border-color:#7bbcf1; }
+.plc-mode .plc-op #linkMenu { display:inline-flex; align-items:center; gap:7px; }
+.plc-mode #linkState { display:inline-flex; align-items:center; gap:5px; color:#bdcde0; }
+.plc-mode #linkState::before,#connState::before { display:inline-block; width:7px; height:7px; background:currentColor; content:""; border-radius:50%; }
+.plc-mode #linkState.error { color:#ffb3a4; }
+#connectionGuide { --info:#8fceff; --bg:#152438; padding:0; color:#e3eef9; background:var(--bg);
+  width:min(740px,calc(100dvw - 32px)); max-width:none; max-height:calc(100dvh - 28px);
+  border-radius:6px; border:1px solid #405a75; box-shadow:0 18px 70px #02081388; overflow:hidden; }
+#connectionGuide[open] { display:flex; flex-direction:column; }
+#connectionGuide::backdrop { background:#050c17bd; }
+#connectionGuide [hidden] { display:none !important; }
+#connectionGuide button { border:1px solid #3f5875; color:#e3eef9; border-radius:4px; padding:6px 12px; min-height:31px; white-space:nowrap; }
+#connectionGuide button:disabled { opacity:.5; cursor:default; }
+#connectionGuide button:enabled:hover { background:#264260; border-color:#71b8fe; }
+#connectionGuide .conn-primary { background:#6bbcff; color:#071c35; font-weight:600; border-color:#73c0ff; }
+#connectionGuide .conn-primary:enabled:hover { background:#9ad4ff; color:#0d243f; }
+#connectionGuide :is(.conn-head,.conn-flow,.conn-bottom,.conn-address,.conn-result,#connControls) {
+  display:flex; align-items:center; gap:10px;
+}
+.conn-head,.conn-bottom { background:#101c2d; padding:10px 22px; flex-shrink:0; }
+.conn-head { border-bottom:1px solid #334860; }
+.conn-head h2 { font-size:17px; margin:0; }
+#connectionGuide #connClose { background:none; border-color:transparent; margin-left:auto; font:21px/1 "Segoe UI",sans-serif; padding:0 6px 2px; }
+#connState { display:flex; align-items:center; gap:6px; font-size:12px; color:#b9cee4; background:#21364e; padding:4px 9px; border-radius:3px; }
+#connectionGuide[data-state=waiting] #connState { color:#ffcc7b; background:#4c381b; }
+#connectionGuide[data-state=connected] #connState { color:#74ebac; background:#134235; }
+#connectionGuide[data-state=error] :is(#connState,#connMessage) { color:#ffb29f; }
+#connectionGuide[data-state=connected] #connMessage { color:#81eabb; }
+.conn-body { padding:0 22px; min-height:0; overflow:auto; }
+.conn-purpose { margin:16px 0 12px; font-size:15px; font-weight:600; line-height:1.5; }
+.conn-flow { padding:12px 16px; background:#0c1a2b; border:1px solid #30465e; border-radius:4px; text-align:center; }
+.conn-flow > div { flex:1; }
+.conn-flow b { font-size:14px; }
+.conn-flow span { display:block; color:#acc3d8; margin-top:5px; font-size:12px; }
+.conn-flow .conn-wire { flex:.56; }
+.conn-wire span { color:#94dcbf; margin:0; white-space:nowrap; }
+.conn-wire i { position:relative; display:block; border-top:1.5px solid #59c59c; margin:7px 1px 8px; }
+.conn-wire i::before,.conn-wire i::after { content:""; display:block; position:absolute; top:-4px; height:6px; width:6px; border-top:1.5px solid #59c59c; border-left:1.5px solid #59c59c; }
+.conn-wire i::before { left:1px; transform:rotate(-45deg); }
+.conn-wire i::after { right:1px; transform:rotate(135deg); }
+.conn-step { display:grid; grid-template-columns:26px minmax(0,1fr); gap:10px; padding:14px 0; border-bottom:1px solid #30445b; }
+.conn-step > b { height:24px; width:24px; border-radius:50%; background:#25496d; color:#b8e0ff; font:600 14px/24px Consolas,monospace; text-align:center; }
+.conn-step h3 { margin:0; font-size:14px; line-height:24px; }
+.conn-step p,.conn-help p { color:#b7cadd; font-size:13px; line-height:1.65; margin:4px 0 0; }
+#connControls { margin-top:9px; }
+#connSelect { min-width:0; width:100%; height:32px; padding:0 7px; font-size:13px; color:#ddedff; background:#101c2b; }
+#connSelect:disabled { opacity:1; color:#c9dbe9; }
+#connMessage { color:var(--info); margin-top:7px; overflow-wrap:anywhere; }
+#connectionGuide #connCoordinate { margin-top:6px; color:#ffc881; }
+.conn-address { margin-top:8px; padding:8px 12px; background:#0e1d2f; border-left:3px solid #529ddc; justify-content:space-between; }
+#connAdapter { display:block; color:#b9cfe4; font-size:12px; line-height:1.5; overflow-wrap:anywhere; }
+#connIP { display:block; margin-top:2px; font:600 20px/1.2 Consolas,"Microsoft YaHei",sans-serif; color:#9cd4ff; user-select:all; }
+#connectionGuide[data-state=web] #connIP,#connectionGuide[data-state=off] #connIP { font-size:16px; }
+#connectionGuide .conn-note { color:#adc0d6; font-size:12px; }
+.conn-result { margin-top:8px; font-size:12px; color:#adbed1; }
+.conn-result b { font-weight:600; color:#daebfc; }
+.conn-help { font-size:13px; padding:13px 0; }
+.conn-help summary { cursor:pointer; color:#92ccff; }
+.conn-help p { margin-left:14px; }
+.conn-bottom { justify-content:space-between; border-top:1px solid #35485e; }
+.conn-bottom span { font-size:12px; color:#a8bed4; }
+@media(max-height:800px) {
+  .conn-head,.conn-bottom { padding-block:6px; }
+  .conn-step,.conn-flow { padding-block:9px; }
+  .conn-purpose { margin:10px 0 8px; }
+  .conn-help { padding:10px 0; }
+}
+@media(max-width:760px) {
+  .conn-body { padding:0 14px; }
+  .conn-head,.conn-bottom { padding-inline:14px; }
+  .conn-step { gap:7px; }
+  .conn-flow { padding-inline:8px; }
+  .conn-flow span { font-size:11px; }
+  #connectionGuide .conn-flow b { font-size:12px; }
+}
+@media(max-width:540px) {
+  .plc-mode #linkState { display:none; }
+  .conn-flow .conn-wire { display:none; }
+  .conn-flow > div:first-child { border-right:1px solid #314358; }
+  #openProgram { display:none; }
+  #connControls { flex-wrap:wrap; }
+  .plc-mode .tools label { font-size:0; }
+  .plc-mode .tools select { font-size:12px; }
+  #connectionGuide button { padding:5px 8px; }
+  .conn-step p,.conn-help p { font-size:12px; }
+}
+
+#connClock { margin-left:auto; padding:4px 10px; white-space:pre; font:600 14px Consolas,monospace; color:#c9d8eb; background:#0e1d2d; border-radius:3px; }
+#connClock[data-bit="1"] { color:#77f2b7; background:#114535; }
+#connectionGuide #connRun { border-color:#3d9475; color:#9af4c9; background:#173f34; }
+@media(max-width:540px) { .conn-result { flex-wrap:wrap; } .conn-result span { width:100%; } }

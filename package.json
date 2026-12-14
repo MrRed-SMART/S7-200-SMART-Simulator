@@ -1,0 +1,62 @@
+{
+  "name": "smart200-simulator",
+  "version": "0.4.0",
+  "productName": "S7-200 SMART 仿真器",
+  "description": "本机 S7-200 SMART 仿真 CPU、程序监控与 MicroWIN 直连",
+  "author": "S7-200 SMART Simulator contributors",
+  "license": "MIT",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node tools/smart-regression.js && node tools/adapter-regression.js && node tools/plc-selftest.js && node tools/modbus-test.js && node tools/link-selftest.js",
+    "test:duration": "node tools/time-test.js",
+    "test:ui": "electron tools/workbench-test.js",
+    "test:connection": "electron tools/connection-test.js",
+    "build:web": "node tools/build-web.js",
+    "dist": "electron-builder --win --dir --publish never"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8",
+    "resedit": "1.7.2"
+  },
+  "build": {
+    "appId": "local.smart200.simulator.desktop",
+    "productName": "S7-200 SMART 仿真器",
+    "files": [
+      "electron/**/*.js",
+      "assets/*.ico",
+      "src/plc/**/*.js",
+      "src/plc/**/*.css",
+      "index.html",
+      "base.css",
+      "start.js"
+    ],
+    "asar": true,
+    "npmRebuild": false,
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "dir",
+      "signAndEditExecutable": false,
+      "icon": "assets/smart.ico"
+    },
+    "afterPack": "tools/after-pack.js",
+    "extraFiles": [
+      {
+        "from": "docs/MicroWIN连接指南.pdf",
+        "to": "MicroWIN连接指南.pdf"
+      },
+      {
+        "from": "LICENSE",
+        "to": "LICENSE"
+      },
+      {
+        "from": "CREDITS.txt",
+        "to": "CREDITS.txt"
+      }
+    ]
+  }
+}
